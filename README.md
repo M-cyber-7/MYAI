@@ -23,14 +23,14 @@ A 150M-parameter English language model trained from scratch on a single RTX 306
 
 ## Downloads (see Releases)
 
-- `mymodel-150m-f16.gguf`: chat model for llama.cpp / LM Studio
+- `Mymodel-150m-f16.gguf`: chat model for llama.cpp / LM Studio
 - `sft_final.pt`: chat model for PyTorch
 - `base_model.pt`: pretrained model before instruction tuning
 
 ## Run
 
 ```bash
-llama-cli -m mymodel-150m-f16.gguf --jinja --temp 0.7 --repeat-penalty 1.1 -c 512
+llama-cli -m Mymodel-150m-f16.gguf --jinja --temp 0.7 --repeat-penalty 1.1 -c 512
 ```
 
 Or with PyTorch (put `sft_final.pt` next to the code):
@@ -46,6 +46,13 @@ python chat.py
 - `model.py`, `train.py`: model and pretraining (resumable)
 - `sft.py`, `chat.py`: instruction tuning and chat
 - `convert_gguf.py`: GGUF export
+
+## Notes
+
+- `train_tokenizer.py`: use `pip install "tokenizers<1"`
+- `sft.py`: rename `base_model.pt` to `base_final.pt` first
+- `train.py`: on Windows, `model.compile()` needs triton-windows and CUDA Toolkit; delete that line if you don't have them
+- PyTorch 2.4 or newer is required (`model.py` uses `nn.RMSNorm`)
 
 ## Limitations
 
