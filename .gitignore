@@ -1,0 +1,7 @@
+__pycache__/
+*.pt
+*.bin
+*.gguf
+*.parquet
+alpaca_data_cleaned.json
+chat_log.txt
